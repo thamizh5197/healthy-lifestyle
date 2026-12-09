@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Healthy Pregnancy Guide — For Both Partners</title>
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --card: #1a1a2e;
+    --border: #2a2a40;
+    --text: #e0e0e6;
+    --muted: #7a7a8e;
+    --accent-w: #f472b6;
+    --accent-m: #60a5fa;
+    --accent-both: #34d399;
+    --gradient-w: linear-gradient(135deg, #be185d, #f472b6);
+    --gradient-m: linear-gradient(135deg, #1d4ed8, #60a5fa);
+    --gradient-both: linear-gradient(135deg, #059669, #34d399);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    min-height: 70vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 2rem;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(244,114,182,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 50%, rgba(96,165,250,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 80%, rgba(52,211,153,0.06) 0%, transparent 50%),
+      var(--bg);
+  }
+
+  .hero-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(2rem, 6vw, 4rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    background: linear-gradient(135deg, #f472b6, #34d399, #60a5fa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-sub {
+    font-size: 1.1rem;
+    color: var(--muted);
+    max-width: 600px;
+    margin-bottom: 2rem;
+  }
+
+  .hero-tags {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .hero-tag {
+    font-size: 0.75rem;
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .hero-tag.w { background: rgba(244,114,182,0.15); color: var(--accent-w); }
+  .hero-tag.m { background: rgba(96,165,250,0.15); color: var(--accent-m); }
+  .hero-tag.b { background: rgba(52,211,153,0.15); color: var(--accent-both); }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    animation: bounce 2s infinite;
+    color: var(--muted);
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(8px); }
+  }
+
+  /* Navigation */
+  .nav {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+    padding: 1.5rem 1rem;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    background: rgba(10,10,15,0.95);
+    backdrop-filter: blur(10px);
+    z-index: 100;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav a {
+    font-size: 0.75rem;
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    text-decoration: none;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    transition: all 0.2s;
+  }
+
+  .nav a:hover {
+    color: var(--text);
+    border-color: var(--accent-both);
+    background: rgba(52,211,153,0.1);
+  }
+
+  /* Section */
+  .section {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+  }
+
+  .section-header h2 {
+    font-size: clamp(1.5rem, 4vw, 2.2rem);
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+  }
+
+  .section-header h2.w { color: var(--accent-w); }
+  .section-header h2.m { color: var(--accent-m); }
+  .section-header h2.b { color: var(--accent-both); }
+
+  .section-header p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    max-width: 550px;
+    margin: 0 auto;
+  }
+
+  .section-divider {
+    width: 60px;
+    height: 3px;
+    border-radius: 2px;
+    margin: 0 auto 0.75rem;
+  }
+
+  .section-divider.w { background: var(--gradient-w); }
+  .section-divider.m { background: var(--gradient-m); }
+  .section-divider.b { background: var(--gradient-both); }
+
+  /* Cards grid */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .card:hover {
+    transform: translateY(-2px);
+  }
+
+  .card.w { border-left: 3px solid var(--accent-w); }
+  .card.w:hover { border-color: rgba(244,114,182,0.4); border-left-color: var(--accent-w); }
+  .card.m { border-left: 3px solid var(--accent-m); }
+  .card.m:hover { border-color: rgba(96,165,250,0.4); border-left-color: var(--accent-m); }
+  .card.b { border-left: 3px solid var(--accent-both); }
+  .card.b:hover { border-color: rgba(52,211,153,0.4); border-left-color: var(--accent-both); }
+
+  .card-icon {
+    font-size: 1.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .card h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .card.w h3 { color: var(--accent-w); }
+  .card.m h3 { color: var(--accent-m); }
+  .card.b h3 { color: var(--accent-both); }
+
+  .card p {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .card ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .card ul li {
+    font-size: 0.85rem;
+    color: var(--muted);
+    padding: 0.3rem 0;
+    padding-left: 1.2rem;
+    position: relative;
+    line-height: 1.6;
+  }
+
+  .card.w ul li::before { content: ''; position: absolute; left: 0; top: 0.65rem; width: 6px; height: 6px; border-radius: 50%; background: var(--accent-w); }
+  .card.m ul li::before { content: ''; position: absolute; left: 0; top: 0.65rem; width: 6px; height: 6px; border-radius: 50%; background: var(--accent-m); }
+  .card.b ul li::before { content: ''; position: absolute; left: 0; top: 0.65rem; width: 6px; height: 6px; border-radius: 50%; background: var(--accent-both); }
+
+  /* Meal plan table */
+  .meal-grid {
+    display: grid;
+    grid-template-columns: auto 1fr 1fr;
+    gap: 0;
+    margin-top: 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .meal-row { display: contents; }
+
+  .meal-row > * {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.85rem;
+  }
+
+  .meal-row:last-child > * { border-bottom: none; }
+
+  .meal-header > * {
+    background: rgba(52,211,153,0.08);
+    font-weight: 700;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent-both);
+  }
+
+  .meal-time {
+    font-weight: 700;
+    color: var(--text);
+    white-space: nowrap;
+  }
+
+  .meal-w { color: var(--muted); }
+  .meal-m { color: var(--muted); }
+
+  /* Timeline */
+  .timeline-section {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 1.5rem 3rem;
+  }
+
+  .timeline {
+    position: relative;
+    padding-left: 40px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 12px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--border);
+  }
+
+  .tl-item {
+    position: relative;
+    margin-bottom: 1.5rem;
+  }
+
+  .tl-dot {
+    position: absolute;
+    left: -34px;
+    top: 0.3rem;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2px solid;
+    background: var(--bg);
+  }
+
+  .tl-dot.b { border-color: var(--accent-both); }
+
+  .tl-period {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--accent-both);
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+  }
+
+  .tl-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.25rem;
+  }
+
+  .tl-desc {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* Disclaimer */
+  .disclaimer {
+    max-width: 700px;
+    margin: 0 auto 3rem;
+    padding: 1.25rem 1.5rem;
+    background: rgba(245,158,11,0.06);
+    border: 1px solid rgba(245,158,11,0.2);
+    border-radius: 10px;
+    text-align: center;
+  }
+
+  .disclaimer p {
+    font-size: 0.8rem;
+    color: #f59e0b;
+    line-height: 1.6;
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 3rem 1.5rem;
+    font-size: 0.75rem;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+  }
+
+  @media (max-width: 600px) {
+    .hero { min-height: 60vh; padding: 1.5rem; }
+    .hero h1 { font-size: 2rem; }
+    .cards { grid-template-columns: 1fr; }
+    .meal-grid { grid-template-columns: 1fr; }
+    .meal-header .meal-w, .meal-header .meal-m { display: none; }
+    .meal-row > * { padding: 0.5rem 0.75rem; }
+    .nav { gap: 0.35rem; }
+    .nav a { font-size: 0.65rem; padding: 0.3rem 0.7rem; }
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-label">Ultiplan &middot; Healthy Lifestyle</div>
+  <h1>Healthy Pregnancy Guide</h1>
+  <p class="hero-sub">Food, lifestyle and daily habits for both partners &mdash; because a healthy pregnancy starts with two people preparing together.</p>
+  <div class="hero-tags">
+    <span class="hero-tag w">Women</span>
+    <span class="hero-tag m">Men</span>
+    <span class="hero-tag b">Both Partners</span>
+  </div>
+  <div class="scroll-hint">scroll down</div>
+</section>
+
+<nav class="nav">
+  <a href="#food-women">Food &middot; Women</a>
+  <a href="#food-men">Food &middot; Men</a>
+  <a href="#meal-plan">Meal Plan</a>
+  <a href="#lifestyle-women">Lifestyle &middot; Women</a>
+  <a href="#lifestyle-men">Lifestyle &middot; Men</a>
+  <a href="#habits">Daily Habits</a>
+  <a href="#avoid">What to Avoid</a>
+  <a href="#timeline">Timeline</a>
+</nav>
+
+<!-- ==================== FOOD — WOMEN ==================== -->
+<section class="section" id="food-women">
+  <div class="section-header">
+    <div class="section-divider w"></div>
+    <h2 class="w">Food &mdash; Women</h2>
+    <p>Nutrients that support fertility, implantation, and a healthy first trimester.</p>
+  </div>
+  <div class="cards">
+    <div class="card w">
+      <div class="card-icon">🥬</div>
+      <h3>Folate-Rich Foods</h3>
+      <p>Critical for neural tube development. Start 3 months before conception.</p>
+      <ul>
+        <li>Dark leafy greens (spinach, kale, methi)</li>
+        <li>Lentils and chickpeas (dal, chana)</li>
+        <li>Avocado, beetroot, broccoli</li>
+        <li>Fortified cereals and whole grains</li>
+        <li>Oranges and citrus fruits</li>
+      </ul>
+    </div>
+    <div class="card w">
+      <div class="card-icon">🥩</div>
+      <h3>Iron &amp; Protein</h3>
+      <p>Prevents anemia and supports increased blood volume during pregnancy.</p>
+      <ul>
+        <li>Lean red meat, chicken, fish</li>
+        <li>Eggs (excellent choline source too)</li>
+        <li>Paneer, tofu, tempeh</li>
+        <li>Black beans, rajma, moong dal</li>
+        <li>Pumpkin seeds and dried apricots</li>
+      </ul>
+    </div>
+    <div class="card w">
+      <div class="card-icon">🦴</div>
+      <h3>Calcium &amp; Vitamin D</h3>
+      <p>Builds baby's bones and teeth; protects the mother's bone density.</p>
+      <ul>
+        <li>Milk, curd, paneer, cheese</li>
+        <li>Ragi (finger millet) porridge</li>
+        <li>Sesame seeds (til) and almonds</li>
+        <li>Sardines and salmon (with bones)</li>
+        <li>15 min morning sunlight daily</li>
+      </ul>
+    </div>
+    <div class="card w">
+      <div class="card-icon">🐟</div>
+      <h3>Omega-3 Fatty Acids</h3>
+      <p>Supports baby's brain and eye development from the earliest weeks.</p>
+      <ul>
+        <li>Fatty fish: salmon, mackerel, sardines (2x/week)</li>
+        <li>Walnuts and flaxseeds</li>
+        <li>Chia seeds in smoothies or curd</li>
+        <li>Fish oil supplement (if vegetarian, algal DHA)</li>
+      </ul>
+    </div>
+    <div class="card w">
+      <div class="card-icon">🫐</div>
+      <h3>Antioxidants &amp; Fertility Boosters</h3>
+      <p>Protects egg quality and supports hormonal balance.</p>
+      <ul>
+        <li>Berries (blueberries, strawberries, amla)</li>
+        <li>Colorful vegetables (bell peppers, carrots, sweet potato)</li>
+        <li>Turmeric in warm milk</li>
+        <li>Green tea (1 cup/day max)</li>
+        <li>Dark chocolate (70%+ cacao, in moderation)</li>
+      </ul>
+    </div>
+    <div class="card w">
+      <div class="card-icon">💊</div>
+      <h3>Key Supplements</h3>
+      <p>Consult your OB-GYN before starting. Typical pre-conception stack:</p>
+      <ul>
+        <li>Folic acid 400&ndash;800 mcg daily</li>
+        <li>Iron 27 mg if levels are low</li>
+        <li>Vitamin D3 1000&ndash;2000 IU</li>
+        <li>Prenatal multivitamin</li>
+        <li>DHA/Omega-3 if diet is low in fish</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOD — MEN ==================== -->
+<section class="section" id="food-men">
+  <div class="section-header">
+    <div class="section-divider m"></div>
+    <h2 class="m">Food &mdash; Men</h2>
+    <p>What men eat directly affects sperm count, motility, and DNA integrity. Start 3 months before trying.</p>
+  </div>
+  <div class="cards">
+    <div class="card m">
+      <div class="card-icon">🥜</div>
+      <h3>Zinc &amp; Selenium</h3>
+      <p>The two most critical minerals for sperm production and testosterone.</p>
+      <ul>
+        <li>Pumpkin seeds, sunflower seeds</li>
+        <li>Cashews, almonds, walnuts</li>
+        <li>Oysters (highest zinc food)</li>
+        <li>Lean beef, chicken, eggs</li>
+        <li>Brazil nuts (1&ndash;2/day for selenium)</li>
+      </ul>
+    </div>
+    <div class="card m">
+      <div class="card-icon">🍅</div>
+      <h3>Lycopene &amp; Antioxidants</h3>
+      <p>Protects sperm from oxidative damage. Studies show 30% improvement in motility.</p>
+      <ul>
+        <li>Cooked tomatoes (lycopene absorbs better when heated)</li>
+        <li>Watermelon, pink guava, papaya</li>
+        <li>Pomegranate and pomegranate juice</li>
+        <li>Berries (blueberries, strawberries)</li>
+        <li>Dark leafy greens (spinach, kale)</li>
+      </ul>
+    </div>
+    <div class="card m">
+      <div class="card-icon">🥚</div>
+      <h3>Vitamin E &amp; Folate</h3>
+      <p>Vitamin E protects sperm cell membrane; folate prevents chromosomal abnormalities.</p>
+      <ul>
+        <li>Almonds, hazelnuts, sunflower seeds</li>
+        <li>Spinach, asparagus, broccoli</li>
+        <li>Avocado and olive oil</li>
+        <li>Whole eggs (vitamin E in yolk)</li>
+        <li>Fortified whole-grain cereals</li>
+      </ul>
+    </div>
+    <div class="card m">
+      <div class="card-icon">🐟</div>
+      <h3>Omega-3 &amp; Healthy Fats</h3>
+      <p>Improves sperm membrane fluidity and overall sperm health.</p>
+      <ul>
+        <li>Fatty fish: salmon, mackerel (2&ndash;3x/week)</li>
+        <li>Walnuts and flaxseeds daily</li>
+        <li>Chia seeds in smoothies</li>
+        <li>Extra virgin olive oil for cooking</li>
+        <li>Avoid trans fats completely</li>
+      </ul>
+    </div>
+    <div class="card m">
+      <div class="card-icon">🥕</div>
+      <h3>Vitamin C &amp; CoQ10</h3>
+      <p>Vitamin C prevents sperm clumping; CoQ10 powers sperm energy.</p>
+      <ul>
+        <li>Amla (Indian gooseberry) &mdash; richest source</li>
+        <li>Bell peppers, oranges, kiwi</li>
+        <li>Broccoli, Brussels sprouts</li>
+        <li>CoQ10 supplement (200&ndash;300 mg) or organ meats</li>
+        <li>Guava, lemon in warm water</li>
+      </ul>
+    </div>
+    <div class="card m">
+      <div class="card-icon">💊</div>
+      <h3>Key Supplements</h3>
+      <p>Consult your doctor. Typical pre-conception stack for men:</p>
+      <ul>
+        <li>Zinc 15&ndash;30 mg daily</li>
+        <li>Selenium 55&ndash;100 mcg</li>
+        <li>CoQ10 200&ndash;300 mg</li>
+        <li>Vitamin C 500 mg</li>
+        <li>Omega-3 / Fish oil 1000 mg</li>
+        <li>L-Carnitine 1000 mg (sperm motility)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SAMPLE MEAL PLAN ==================== -->
+<section class="section" id="meal-plan">
+  <div class="section-header">
+    <div class="section-divider b"></div>
+    <h2 class="b">Sample Daily Meal Plan</h2>
+    <p>A practical day of eating for both partners. Adjust portions and preferences.</p>
+  </div>
+  <div class="meal-grid">
+    <div class="meal-row meal-header">
+      <div class="meal-time">Meal</div>
+      <div class="meal-w">Her</div>
+      <div class="meal-m">Him</div>
+    </div>
+    <div class="meal-row">
+      <div class="meal-time">Early AM</div>
+      <div class="meal-w">Warm water + lemon, 5 soaked almonds</div>
+      <div class="meal-m">Warm water + lemon, 2 Brazil nuts, 5 walnuts</div>
+    </div>
+    <div class="meal-row">
+      <div class="meal-time">Breakfast</div>
+      <div class="meal-w">Ragi porridge with milk + banana, 1 boiled egg</div>
+      <div class="meal-m">3-egg omelette with spinach + tomato, whole wheat toast</div>
+    </div>
+    <div class="meal-row">
+      <div class="meal-time">Mid-Morning</div>
+      <div class="meal-w">Pomegranate + handful of pumpkin seeds</div>
+      <div class="meal-m">Mixed fruit smoothie with chia seeds</div>
+    </div>
+    <div class="meal-row">
+      <div class="meal-time">Lunch</div>
+      <div class="meal-w">Brown rice + dal + palak paneer + salad + curd</div>
+      <div class="meal-m">Rice + chicken curry (or rajma) + cooked tomato sabzi + salad</div>
+    </div>
+    <div class="meal-row">
+      <div class="meal-time">Snack</div>
+      <div class="meal-w">Sprouts chaat with lemon, amla juice</div>
+      <div class="meal-m">Trail mix (almonds, pumpkin seeds, dark chocolate)</div>
+    </div>
+    <div class="meal-row">
+      <div class="meal-time">Dinner</div>
+      <div class="meal-w">2 rotis + grilled fish/paneer + methi sabzi</div>
+      <div class="meal-m">2 rotis + grilled salmon/chicken + broccoli stir-fry</div>
+    </div>
+    <div class="meal-row">
+      <div class="meal-time">Before Bed</div>
+      <div class="meal-w">Warm turmeric milk with a pinch of pepper</div>
+      <div class="meal-m">Warm milk with ashwagandha (if doctor approves)</div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== LIFESTYLE — WOMEN ==================== -->
+<section class="section" id="lifestyle-women">
+  <div class="section-header">
+    <div class="section-divider w"></div>
+    <h2 class="w">Lifestyle &mdash; Women</h2>
+    <p>Physical, mental, and environmental changes to optimize fertility and pregnancy readiness.</p>
+  </div>
+  <div class="cards">
+    <div class="card w">
+      <div class="card-icon">🏃‍♀️</div>
+      <h3>Exercise</h3>
+      <ul>
+        <li>30 min moderate exercise 5x/week (walking, swimming, yoga)</li>
+        <li>Prenatal yoga for flexibility and pelvic strength</li>
+        <li>Avoid extreme HIIT or marathon training</li>
+        <li>Strength training with moderate weights is fine</li>
+        <li>Kegel exercises daily for pelvic floor</li>
+      </ul>
+    </div>
+    <div class="card w">
+      <div class="card-icon">😴</div>
+      <h3>Sleep &amp; Recovery</h3>
+      <ul>
+        <li>7&ndash;9 hours of quality sleep every night</li>
+        <li>Consistent sleep schedule (same time daily)</li>
+        <li>No screens 1 hour before bed</li>
+        <li>Cool, dark room for better sleep quality</li>
+        <li>Short naps (20 min) if fatigued during the day</li>
+      </ul>
+    </div>
+    <div class="card w">
+      <div class="card-icon">🧘‍♀️</div>
+      <h3>Stress Management</h3>
+      <ul>
+        <li>Chronic stress disrupts ovulation &mdash; take this seriously</li>
+        <li>Daily meditation or deep breathing (10 min)</li>
+        <li>Journal thoughts and feelings</li>
+        <li>Maintain hobbies and social connections</li>
+        <li>Consider therapy if feeling overwhelmed</li>
+      </ul>
+    </div>
+    <div class="card w">
+      <div class="card-icon">🏥</div>
+      <h3>Medical Prep</h3>
+      <ul>
+        <li>Pre-conception checkup with OB-GYN</li>
+        <li>Blood work: thyroid, iron, vitamin D, sugar, Hb</li>
+        <li>Dental checkup (gum disease links to preterm birth)</li>
+        <li>Update vaccinations (rubella, hepatitis B)</li>
+        <li>Track menstrual cycle and ovulation</li>
+        <li>Review any medications with doctor</li>
+      </ul>
+    </div>
+    <div class="card w">
+      <div class="card-icon">⚖️</div>
+      <h3>Healthy Weight</h3>
+      <ul>
+        <li>BMI 18.5&ndash;24.9 is optimal for conception</li>
+        <li>Underweight: may cause irregular periods</li>
+        <li>Overweight: higher risk of gestational diabetes</li>
+        <li>Focus on nourishment, not crash diets</li>
+        <li>Gradual changes over 3&ndash;6 months</li>
+      </ul>
+    </div>
+    <div class="card w">
+      <div class="card-icon">🏠</div>
+      <h3>Environment</h3>
+      <ul>
+        <li>Switch to natural cleaning products</li>
+        <li>Avoid plastic containers for hot food (BPA)</li>
+        <li>Use stainless steel or glass water bottles</li>
+        <li>Limit exposure to pesticides (wash produce well)</li>
+        <li>Check home for mold or lead paint</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== LIFESTYLE — MEN ==================== -->
+<section class="section" id="lifestyle-men">
+  <div class="section-header">
+    <div class="section-divider m"></div>
+    <h2 class="m">Lifestyle &mdash; Men</h2>
+    <p>Sperm takes ~74 days to mature. Lifestyle changes now affect sperm quality 2&ndash;3 months later.</p>
+  </div>
+  <div class="cards">
+    <div class="card m">
+      <div class="card-icon">🏋️</div>
+      <h3>Exercise</h3>
+      <ul>
+        <li>Regular exercise boosts testosterone and sperm count</li>
+        <li>Weightlifting + cardio combo is ideal</li>
+        <li>Avoid overtraining (raises cortisol, lowers testosterone)</li>
+        <li>No cycling for extended periods (heat + pressure)</li>
+        <li>Stay active but don't overtrain</li>
+      </ul>
+    </div>
+    <div class="card m">
+      <div class="card-icon">🌡️</div>
+      <h3>Testicular Temperature</h3>
+      <ul>
+        <li>Sperm production needs 2&ndash;3&deg;C below body temp</li>
+        <li>Avoid hot baths, saunas, and steam rooms</li>
+        <li>No laptop directly on lap</li>
+        <li>Wear loose, breathable underwear (boxers &gt; briefs)</li>
+        <li>Avoid prolonged sitting &mdash; take breaks every hour</li>
+        <li>Keep phone out of front trouser pocket</li>
+      </ul>
+    </div>
+    <div class="card m">
+      <div class="card-icon">😴</div>
+      <h3>Sleep &amp; Testosterone</h3>
+      <ul>
+        <li>7&ndash;8 hours of sleep is non-negotiable</li>
+        <li>Testosterone production peaks during deep sleep</li>
+        <li>Poor sleep = up to 15% drop in testosterone</li>
+        <li>No screens before bed (blue light disrupts melatonin)</li>
+        <li>Consistent wake-up time matters more than bedtime</li>
+      </ul>
+    </div>
+    <div class="card m">
+      <div class="card-icon">🏥</div>
+      <h3>Medical Prep</h3>
+      <ul>
+        <li>Get a semen analysis (SA) &mdash; baseline check</li>
+        <li>Blood work: testosterone, vitamin D, thyroid</li>
+        <li>Check for varicocele (most common fixable cause)</li>
+        <li>Review medications (some harm sperm)</li>
+        <li>Dental checkup for overall health</li>
+      </ul>
+    </div>
+    <div class="card m">
+      <div class="card-icon">🧠</div>
+      <h3>Mental Health</h3>
+      <ul>
+        <li>Stress directly reduces sperm count and quality</li>
+        <li>Practice stress management (exercise, meditation)</li>
+        <li>Open communication with partner about the journey</li>
+        <li>Avoid pressure &mdash; conception is not a performance</li>
+        <li>Seek counseling if anxiety is high</li>
+      </ul>
+    </div>
+    <div class="card m">
+      <div class="card-icon">⚖️</div>
+      <h3>Healthy Weight</h3>
+      <ul>
+        <li>Excess belly fat converts testosterone to estrogen</li>
+        <li>Even 5&ndash;10% weight loss significantly improves sperm</li>
+        <li>BMI 20&ndash;25 is the target range</li>
+        <li>Waist circumference under 94 cm (37 inches)</li>
+        <li>Sustainable diet changes over crash dieting</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== DAILY HABITS — BOTH ==================== -->
+<section class="section" id="habits">
+  <div class="section-header">
+    <div class="section-divider b"></div>
+    <h2 class="b">Daily Habits &mdash; Both Partners</h2>
+    <p>Small consistent actions that compound into big results. Do these together.</p>
+  </div>
+  <div class="cards">
+    <div class="card b">
+      <div class="card-icon">🌅</div>
+      <h3>Morning Routine</h3>
+      <ul>
+        <li>Wake up at a consistent time</li>
+        <li>15 min morning sunlight (vitamin D + circadian rhythm)</li>
+        <li>Warm lemon water before coffee</li>
+        <li>10 min movement: stretching, yoga, or a walk</li>
+        <li>Take daily supplements with breakfast</li>
+      </ul>
+    </div>
+    <div class="card b">
+      <div class="card-icon">💧</div>
+      <h3>Hydration</h3>
+      <ul>
+        <li>2.5&ndash;3 liters of water daily</li>
+        <li>Carry a steel/glass bottle everywhere</li>
+        <li>Coconut water for natural electrolytes</li>
+        <li>Reduce sugary drinks and packaged juices</li>
+        <li>Herbal teas count towards intake</li>
+      </ul>
+    </div>
+    <div class="card b">
+      <div class="card-icon">🍽️</div>
+      <h3>Eating Habits</h3>
+      <ul>
+        <li>Eat home-cooked meals as much as possible</li>
+        <li>No skipping meals &mdash; especially breakfast</li>
+        <li>Eat mindfully, not in front of screens</li>
+        <li>Include all food groups in every meal</li>
+        <li>Cook with cold-pressed oils (coconut, olive, sesame)</li>
+      </ul>
+    </div>
+    <div class="card b">
+      <div class="card-icon">🌙</div>
+      <h3>Night Routine</h3>
+      <ul>
+        <li>Dinner by 8 PM (2h before sleep)</li>
+        <li>Screens off by 10 PM</li>
+        <li>Light reading or conversation together</li>
+        <li>Gratitude journaling (even 1 line)</li>
+        <li>In bed by 10:30 PM, lights off by 11 PM</li>
+      </ul>
+    </div>
+    <div class="card b">
+      <div class="card-icon">❤️</div>
+      <h3>Relationship</h3>
+      <ul>
+        <li>Communicate openly about expectations and fears</li>
+        <li>Keep intimacy enjoyable &mdash; don't make it only about conception</li>
+        <li>Go on regular dates, maintain connection</li>
+        <li>Attend doctor appointments together</li>
+        <li>Celebrate small wins and support each other</li>
+      </ul>
+    </div>
+    <div class="card b">
+      <div class="card-icon">📱</div>
+      <h3>Digital Wellness</h3>
+      <ul>
+        <li>Limit social media to 30 min/day</li>
+        <li>Avoid doom-scrolling fertility forums</li>
+        <li>Use a cycle-tracking app (Flo, Clue, or Kindara)</li>
+        <li>Set phone to grayscale after 9 PM</li>
+        <li>No phone in bedroom while sleeping</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== WHAT TO AVOID ==================== -->
+<section class="section" id="avoid">
+  <div class="section-header">
+    <div class="section-divider b"></div>
+    <h2 class="b" style="color: #f87171;">What to Avoid</h2>
+    <p>Eliminate or significantly reduce these for at least 3 months before trying.</p>
+  </div>
+  <div class="cards">
+    <div class="card b" style="border-left-color: #f87171;">
+      <div class="card-icon">🚫</div>
+      <h3 style="color: #f87171;">Both Partners</h3>
+      <ul>
+        <li>Alcohol &mdash; reduces fertility in both men and women</li>
+        <li>Smoking and vaping &mdash; damages eggs and sperm DNA</li>
+        <li>Recreational drugs &mdash; cannabis lowers sperm count</li>
+        <li>Excessive caffeine &mdash; limit to 200 mg/day (1&ndash;2 cups coffee)</li>
+        <li>Processed food, maida, refined sugar</li>
+        <li>Trans fats (fried street food, bakery items)</li>
+        <li>Pesticide-heavy produce (wash thoroughly or go organic)</li>
+      </ul>
+    </div>
+    <div class="card w">
+      <div class="card-icon">🚫</div>
+      <h3>Women &mdash; Specifically</h3>
+      <ul>
+        <li>Raw or undercooked meat/eggs (toxoplasmosis risk)</li>
+        <li>High-mercury fish (shark, swordfish, king mackerel)</li>
+        <li>Unpasteurized dairy or soft cheeses</li>
+        <li>Excessive vitamin A (retinol) supplements</li>
+        <li>Papaya and pineapple in large quantities (traditional caution)</li>
+        <li>Crash diets or extreme fasting</li>
+      </ul>
+    </div>
+    <div class="card m">
+      <div class="card-icon">🚫</div>
+      <h3>Men &mdash; Specifically</h3>
+      <ul>
+        <li>Anabolic steroids (shuts down sperm production)</li>
+        <li>Testosterone supplements (paradoxically reduces sperm)</li>
+        <li>Excessive soy (phytoestrogens in large amounts)</li>
+        <li>BPA exposure (plastic bottles, canned food linings)</li>
+        <li>Tight underwear and prolonged heat exposure</li>
+        <li>Heavy alcohol (&gt;14 drinks/week halves sperm count)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== TIMELINE ==================== -->
+<section class="section" id="timeline">
+  <div class="section-header">
+    <div class="section-divider b"></div>
+    <h2 class="b">Pre-Conception Timeline</h2>
+    <p>When to start what. Work backwards from when you plan to try.</p>
+  </div>
+  <div class="timeline-section">
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot b"></div>
+        <div class="tl-period">6 Months Before</div>
+        <div class="tl-title">Foundation Phase</div>
+        <div class="tl-desc">Both: pre-conception checkups, blood work, dental visit. Start cleaning up diet. Quit smoking and reduce alcohol. Begin regular exercise. Women: start folic acid supplement.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot b"></div>
+        <div class="tl-period">3 Months Before</div>
+        <div class="tl-title">Optimization Phase</div>
+        <div class="tl-desc">Full supplement stack begins. Dial in sleep schedule. Men: semen analysis. Women: track ovulation cycles. Both: eliminate alcohol completely. Switch to natural home products. Establish daily habits.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot b"></div>
+        <div class="tl-period">1 Month Before</div>
+        <div class="tl-title">Ready Phase</div>
+        <div class="tl-desc">Review all medications with doctor. Confirm vaccinations are up to date. Stress levels managed. Sleep and diet habits locked in. Relationship strong and communicative. Begin tracking fertile window.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot b"></div>
+        <div class="tl-period">Trying Period</div>
+        <div class="tl-title">Keep It Natural</div>
+        <div class="tl-desc">Maintain all healthy habits. Have intercourse every 2&ndash;3 days during fertile window. Don't stress about timing perfection. Keep the joy in the process. If no success after 12 months (or 6 months if 35+), consult a fertility specialist.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot b"></div>
+        <div class="tl-period">After Conception</div>
+        <div class="tl-title">First Trimester</div>
+        <div class="tl-desc">Women: continue prenatal vitamins, increase rest, stay hydrated. Men: take on more household duties, attend all appointments, be patient with mood and energy changes. Both: celebrate &mdash; your preparation paid off.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Disclaimer -->
+<div class="disclaimer">
+  <p><strong>Disclaimer:</strong> This guide is for general informational purposes only. It is not medical advice. Consult your OB-GYN, urologist, or fertility specialist before making any health decisions. Every person's body and situation is different.</p>
+</div>
+
+<footer>
+  Healthy Pregnancy Guide &middot; Ultiplan &middot; Last updated December 2026
+</footer>
+
+</body>
+</html>
