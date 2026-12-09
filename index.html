@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Healthy Pregnancy Guide — For Both Partners</title>
+<title>Healthy Pregnancy Guide — South Indian Edition</title>
 <style>
   :root {
     --bg: #0a0a0f;
@@ -14,6 +14,7 @@
     --accent-w: #f472b6;
     --accent-m: #60a5fa;
     --accent-both: #34d399;
+    --accent-ref: #fbbf24;
     --gradient-w: linear-gradient(135deg, #be185d, #f472b6);
     --gradient-m: linear-gradient(135deg, #1d4ed8, #60a5fa);
     --gradient-both: linear-gradient(135deg, #059669, #34d399);
@@ -29,7 +30,6 @@
     overflow-x: hidden;
   }
 
-  /* Hero */
   .hero {
     position: relative;
     min-height: 70vh;
@@ -68,7 +68,7 @@
   .hero-sub {
     font-size: 1.1rem;
     color: var(--muted);
-    max-width: 600px;
+    max-width: 620px;
     margin-bottom: 2rem;
   }
 
@@ -106,7 +106,6 @@
     50% { transform: translateY(8px); }
   }
 
-  /* Navigation */
   .nav {
     display: flex;
     gap: 0.5rem;
@@ -140,7 +139,6 @@
     background: rgba(52,211,153,0.1);
   }
 
-  /* Section */
   .section {
     max-width: 900px;
     margin: 0 auto;
@@ -165,7 +163,7 @@
   .section-header p {
     color: var(--muted);
     font-size: 0.9rem;
-    max-width: 550px;
+    max-width: 580px;
     margin: 0 auto;
   }
 
@@ -180,7 +178,6 @@
   .section-divider.m { background: var(--gradient-m); }
   .section-divider.b { background: var(--gradient-both); }
 
-  /* Cards grid */
   .cards {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -195,9 +192,7 @@
     transition: border-color 0.2s, transform 0.2s;
   }
 
-  .card:hover {
-    transform: translateY(-2px);
-  }
+  .card:hover { transform: translateY(-2px); }
 
   .card.w { border-left: 3px solid var(--accent-w); }
   .card.w:hover { border-color: rgba(244,114,182,0.4); border-left-color: var(--accent-w); }
@@ -206,10 +201,7 @@
   .card.b { border-left: 3px solid var(--accent-both); }
   .card.b:hover { border-color: rgba(52,211,153,0.4); border-left-color: var(--accent-both); }
 
-  .card-icon {
-    font-size: 1.5rem;
-    margin-bottom: 0.75rem;
-  }
+  .card-icon { font-size: 1.5rem; margin-bottom: 0.75rem; }
 
   .card h3 {
     font-size: 1rem;
@@ -221,16 +213,13 @@
   .card.m h3 { color: var(--accent-m); }
   .card.b h3 { color: var(--accent-both); }
 
-  .card p {
+  .card p, .card .note {
     font-size: 0.85rem;
     color: var(--muted);
     line-height: 1.7;
   }
 
-  .card ul {
-    list-style: none;
-    padding: 0;
-  }
+  .card ul { list-style: none; padding: 0; }
 
   .card ul li {
     font-size: 0.85rem;
@@ -244,6 +233,8 @@
   .card.w ul li::before { content: ''; position: absolute; left: 0; top: 0.65rem; width: 6px; height: 6px; border-radius: 50%; background: var(--accent-w); }
   .card.m ul li::before { content: ''; position: absolute; left: 0; top: 0.65rem; width: 6px; height: 6px; border-radius: 50%; background: var(--accent-m); }
   .card.b ul li::before { content: ''; position: absolute; left: 0; top: 0.65rem; width: 6px; height: 6px; border-radius: 50%; background: var(--accent-both); }
+
+  .card .tamil { color: var(--text); font-weight: 600; }
 
   /* Meal plan table */
   .meal-grid {
@@ -275,12 +266,7 @@
     color: var(--accent-both);
   }
 
-  .meal-time {
-    font-weight: 700;
-    color: var(--text);
-    white-space: nowrap;
-  }
-
+  .meal-time { font-weight: 700; color: var(--text); white-space: nowrap; }
   .meal-w { color: var(--muted); }
   .meal-m { color: var(--muted); }
 
@@ -306,10 +292,7 @@
     background: var(--border);
   }
 
-  .tl-item {
-    position: relative;
-    margin-bottom: 1.5rem;
-  }
+  .tl-item { position: relative; margin-bottom: 1.5rem; }
 
   .tl-dot {
     position: absolute;
@@ -333,17 +316,110 @@
     margin-bottom: 0.25rem;
   }
 
-  .tl-title {
-    font-size: 1rem;
-    font-weight: 700;
-    color: var(--text);
-    margin-bottom: 0.25rem;
+  .tl-title { font-size: 1rem; font-weight: 700; color: var(--text); margin-bottom: 0.25rem; }
+  .tl-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.7; }
+
+  /* References */
+  .ref-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
   }
 
-  .tl-desc {
-    font-size: 0.85rem;
+  .ref-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.25rem;
+    transition: border-color 0.2s;
+    border-left: 3px solid var(--accent-ref);
+  }
+
+  .ref-card:hover { border-color: rgba(251,191,36,0.3); border-left-color: var(--accent-ref); }
+
+  .ref-source {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent-ref);
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+
+  .ref-card h4 {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.3rem;
+  }
+
+  .ref-card h4 a {
+    color: var(--text);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .ref-card h4 a:hover { color: var(--accent-ref); }
+
+  .ref-card p {
+    font-size: 0.78rem;
     color: var(--muted);
-    line-height: 1.7;
+    line-height: 1.6;
+  }
+
+  .ref-tag {
+    display: inline-block;
+    font-size: 0.6rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-top: 0.5rem;
+  }
+
+  .ref-tag.women { background: rgba(244,114,182,0.15); color: var(--accent-w); }
+  .ref-tag.men { background: rgba(96,165,250,0.15); color: var(--accent-m); }
+  .ref-tag.both { background: rgba(52,211,153,0.15); color: var(--accent-both); }
+  .ref-tag.india { background: rgba(251,191,36,0.15); color: var(--accent-ref); }
+  .ref-tag.chennai { background: rgba(251,191,36,0.25); color: var(--accent-ref); }
+
+  /* Chennai hospitals */
+  .hospital-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  .hospital-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.25rem;
+    border-left: 3px solid var(--accent-ref);
+  }
+
+  .hospital-card h4 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.3rem;
+  }
+
+  .hospital-card .hospital-type {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent-ref);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+
+  .hospital-card p {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.6;
   }
 
   /* Disclaimer */
@@ -357,13 +433,8 @@
     text-align: center;
   }
 
-  .disclaimer p {
-    font-size: 0.8rem;
-    color: #f59e0b;
-    line-height: 1.6;
-  }
+  .disclaimer p { font-size: 0.8rem; color: #f59e0b; line-height: 1.6; }
 
-  /* Footer */
   footer {
     text-align: center;
     padding: 3rem 1.5rem;
@@ -376,6 +447,8 @@
     .hero { min-height: 60vh; padding: 1.5rem; }
     .hero h1 { font-size: 2rem; }
     .cards { grid-template-columns: 1fr; }
+    .ref-grid { grid-template-columns: 1fr; }
+    .hospital-grid { grid-template-columns: 1fr; }
     .meal-grid { grid-template-columns: 1fr; }
     .meal-header .meal-w, .meal-header .meal-m { display: none; }
     .meal-row > * { padding: 0.5rem 0.75rem; }
@@ -387,9 +460,9 @@
 <body>
 
 <section class="hero">
-  <div class="hero-label">Ultiplan &middot; Healthy Lifestyle</div>
+  <div class="hero-label">Ultiplan &middot; Chennai Edition</div>
   <h1>Healthy Pregnancy Guide</h1>
-  <p class="hero-sub">Food, lifestyle and daily habits for both partners &mdash; because a healthy pregnancy starts with two people preparing together.</p>
+  <p class="hero-sub">South Indian food, lifestyle and daily habits for both partners &mdash; built around what's available in Chennai, rooted in our food culture.</p>
   <div class="hero-tags">
     <span class="hero-tag w">Women</span>
     <span class="hero-tag m">Men</span>
@@ -399,14 +472,16 @@
 </section>
 
 <nav class="nav">
-  <a href="#food-women">Food &middot; Women</a>
-  <a href="#food-men">Food &middot; Men</a>
+  <a href="#food-women">Food &middot; Her</a>
+  <a href="#food-men">Food &middot; Him</a>
   <a href="#meal-plan">Meal Plan</a>
-  <a href="#lifestyle-women">Lifestyle &middot; Women</a>
-  <a href="#lifestyle-men">Lifestyle &middot; Men</a>
+  <a href="#lifestyle-women">Lifestyle &middot; Her</a>
+  <a href="#lifestyle-men">Lifestyle &middot; Him</a>
   <a href="#habits">Daily Habits</a>
-  <a href="#avoid">What to Avoid</a>
+  <a href="#avoid">Avoid</a>
   <a href="#timeline">Timeline</a>
+  <a href="#chennai">Chennai</a>
+  <a href="#articles">Articles</a>
 </nav>
 
 <!-- ==================== FOOD — WOMEN ==================== -->
@@ -414,78 +489,84 @@
   <div class="section-header">
     <div class="section-divider w"></div>
     <h2 class="w">Food &mdash; Women</h2>
-    <p>Nutrients that support fertility, implantation, and a healthy first trimester.</p>
+    <p>Nutrients that support fertility, implantation, and a healthy first trimester &mdash; using everyday South Indian ingredients.</p>
   </div>
   <div class="cards">
     <div class="card w">
       <div class="card-icon">🥬</div>
       <h3>Folate-Rich Foods</h3>
-      <p>Critical for neural tube development. Start 3 months before conception.</p>
+      <p>Critical for neural tube development. Start 3 months before conception. WHO recommends 400 mcg/day.</p>
       <ul>
-        <li>Dark leafy greens (spinach, kale, methi)</li>
-        <li>Lentils and chickpeas (dal, chana)</li>
-        <li>Avocado, beetroot, broccoli</li>
-        <li>Fortified cereals and whole grains</li>
-        <li>Oranges and citrus fruits</li>
+        <li><span class="tamil">Keerai varieties</span> &mdash; murungai keerai (drumstick leaves), palak, manathakkali</li>
+        <li><span class="tamil">Paruppu</span> &mdash; thuvaram paruppu (toor dal), paasi paruppu (moong dal), kollu (horse gram)</li>
+        <li><span class="tamil">Sundal</span> &mdash; chickpeas, black-eyed peas, raw banana sundal</li>
+        <li>Vazhaipoo (banana flower) poriyal or kootu</li>
+        <li>Oranges, sweet lime (mosambi), kamala orange from Nilgiris</li>
       </ul>
     </div>
     <div class="card w">
       <div class="card-icon">🥩</div>
       <h3>Iron &amp; Protein</h3>
-      <p>Prevents anemia and supports increased blood volume during pregnancy.</p>
+      <p>Indian women are most commonly deficient in iron. Prevents anemia and supports increased blood volume.</p>
       <ul>
-        <li>Lean red meat, chicken, fish</li>
-        <li>Eggs (excellent choline source too)</li>
-        <li>Paneer, tofu, tempeh</li>
-        <li>Black beans, rajma, moong dal</li>
-        <li>Pumpkin seeds and dried apricots</li>
+        <li><span class="tamil">Ragi (kezhvaragu)</span> &mdash; porridge, dosa, or puttu; richest millet for iron</li>
+        <li><span class="tamil">Mutton kuzhambu</span> or chicken rasam &mdash; heme iron absorbs best</li>
+        <li>Eggs &mdash; muttai poriyal, boiled, or egg dosa</li>
+        <li><span class="tamil">Kollu (horse gram) rasam</span> &mdash; highest protein among legumes</li>
+        <li>Karuvaadu (dry fish) fry, meen kuzhambu (fish curry)</li>
+        <li>Pumpkin seeds, dried dates (pericham pazham)</li>
       </ul>
     </div>
     <div class="card w">
       <div class="card-icon">🦴</div>
       <h3>Calcium &amp; Vitamin D</h3>
-      <p>Builds baby's bones and teeth; protects the mother's bone density.</p>
+      <p>Builds baby's bones. Chennai's calcium deficiency is common despite abundant dairy.</p>
       <ul>
-        <li>Milk, curd, paneer, cheese</li>
-        <li>Ragi (finger millet) porridge</li>
-        <li>Sesame seeds (til) and almonds</li>
-        <li>Sardines and salmon (with bones)</li>
-        <li>15 min morning sunlight daily</li>
+        <li><span class="tamil">Ragi kanji</span> (finger millet porridge) &mdash; 344 mg calcium per 100g</li>
+        <li><span class="tamil">Thayir saadham</span> (curd rice) &mdash; daily probiotic + calcium</li>
+        <li><span class="tamil">Ellu (sesame seeds)</span> &mdash; in ellu podi, chutney, or til laddoo</li>
+        <li>Nachni (ragi) dosa or idli for breakfast</li>
+        <li>Paneer, cheese, full-fat milk</li>
+        <li>15 min morning sun on Marina/Besant Nagar beach walk</li>
       </ul>
     </div>
     <div class="card w">
       <div class="card-icon">🐟</div>
-      <h3>Omega-3 Fatty Acids</h3>
-      <p>Supports baby's brain and eye development from the earliest weeks.</p>
+      <h3>Omega-3 &amp; DHA</h3>
+      <p>Supports baby's brain and eye development. Chennai's fish markets are your best friend.</p>
       <ul>
-        <li>Fatty fish: salmon, mackerel, sardines (2x/week)</li>
-        <li>Walnuts and flaxseeds</li>
-        <li>Chia seeds in smoothies or curd</li>
-        <li>Fish oil supplement (if vegetarian, algal DHA)</li>
+        <li><span class="tamil">Mathi meen (sardines)</span> &mdash; cheapest and richest omega-3 fish at Kasimedu</li>
+        <li><span class="tamil">Bangda (mackerel)</span> fry or curry, 2&ndash;3 times a week</li>
+        <li><span class="tamil">Nethili meen (anchovies)</span> &mdash; fry with curry leaves</li>
+        <li>Walnuts (akhrot) &mdash; 4&ndash;5 halves daily</li>
+        <li>Flaxseeds (ali virai) in dosa batter or chutneys</li>
+        <li>Algal DHA supplement if vegetarian</li>
       </ul>
     </div>
     <div class="card w">
       <div class="card-icon">🫐</div>
-      <h3>Antioxidants &amp; Fertility Boosters</h3>
+      <h3>Antioxidants &amp; Fertility</h3>
       <p>Protects egg quality and supports hormonal balance.</p>
       <ul>
-        <li>Berries (blueberries, strawberries, amla)</li>
-        <li>Colorful vegetables (bell peppers, carrots, sweet potato)</li>
-        <li>Turmeric in warm milk</li>
-        <li>Green tea (1 cup/day max)</li>
-        <li>Dark chocolate (70%+ cacao, in moderation)</li>
+        <li><span class="tamil">Nellikai (amla)</span> &mdash; richest vitamin C source; juice, pickle, or raw</li>
+        <li><span class="tamil">Manjal paal</span> (turmeric milk) before bed</li>
+        <li>Pomegranate (mathulai), papaya (small amounts), guava</li>
+        <li>Drumstick (murungakkai) sambar &mdash; iron + antioxidants</li>
+        <li>Curry leaves (kariveppilai) &mdash; add to everything, don't push aside</li>
+        <li>Moringa powder in buttermilk</li>
       </ul>
     </div>
     <div class="card w">
       <div class="card-icon">💊</div>
-      <h3>Key Supplements</h3>
-      <p>Consult your OB-GYN before starting. Typical pre-conception stack:</p>
+      <h3>Supplements</h3>
+      <p>Consult your OB-GYN. Typical pre-conception stack per FOGSI &amp; IAP 2024 guidelines:</p>
       <ul>
-        <li>Folic acid 400&ndash;800 mcg daily</li>
-        <li>Iron 27 mg if levels are low</li>
-        <li>Vitamin D3 1000&ndash;2000 IU</li>
-        <li>Prenatal multivitamin</li>
+        <li>Folic acid 400&ndash;800 mcg daily (start 3 months before)</li>
+        <li>Iron 27 mg if Hb is below 12</li>
+        <li>Vitamin D3 1000&ndash;2000 IU (most Chennai women are deficient despite the sun)</li>
+        <li>Calcium 500 mg if dietary intake is low</li>
         <li>DHA/Omega-3 if diet is low in fish</li>
+        <li>Prenatal multivitamin (Pregnacare, MamaOmega, or doctor's choice)</li>
       </ul>
     </div>
   </div>
@@ -496,7 +577,7 @@
   <div class="section-header">
     <div class="section-divider m"></div>
     <h2 class="m">Food &mdash; Men</h2>
-    <p>What men eat directly affects sperm count, motility, and DNA integrity. Start 3 months before trying.</p>
+    <p>What men eat directly affects sperm count, motility, and DNA integrity. Sperm takes 74 days to mature &mdash; start 3 months before trying.</p>
   </div>
   <div class="cards">
     <div class="card m">
@@ -504,72 +585,78 @@
       <h3>Zinc &amp; Selenium</h3>
       <p>The two most critical minerals for sperm production and testosterone.</p>
       <ul>
-        <li>Pumpkin seeds, sunflower seeds</li>
-        <li>Cashews, almonds, walnuts</li>
-        <li>Oysters (highest zinc food)</li>
-        <li>Lean beef, chicken, eggs</li>
-        <li>Brazil nuts (1&ndash;2/day for selenium)</li>
+        <li><span class="tamil">Poosanikai vithai (pumpkin seeds)</span> &mdash; highest plant zinc; snack or add to podi</li>
+        <li>Cashews (mundiri), almonds (badam), walnuts (akhrot)</li>
+        <li>Eggs &mdash; muttai poda or boiled; zinc + selenium in yolk</li>
+        <li>Mutton liver fry (aatueral) &mdash; richest zinc source (once a week)</li>
+        <li>Brazil nuts &mdash; just 2/day covers selenium needs</li>
+        <li>Oysters if available; otherwise prawns (eral) work too</li>
       </ul>
     </div>
     <div class="card m">
       <div class="card-icon">🍅</div>
       <h3>Lycopene &amp; Antioxidants</h3>
-      <p>Protects sperm from oxidative damage. Studies show 30% improvement in motility.</p>
+      <p>Studies show lycopene improves sperm motility by up to 30%. Cooked tomato absorbs better.</p>
       <ul>
-        <li>Cooked tomatoes (lycopene absorbs better when heated)</li>
-        <li>Watermelon, pink guava, papaya</li>
-        <li>Pomegranate and pomegranate juice</li>
-        <li>Berries (blueberries, strawberries)</li>
-        <li>Dark leafy greens (spinach, kale)</li>
+        <li><span class="tamil">Thakkali rasam</span> (tomato rasam) &mdash; perfect daily lycopene dose</li>
+        <li><span class="tamil">Thakkali thokku</span> (tomato chutney) &mdash; concentrated lycopene</li>
+        <li>Watermelon (tharboosani) &mdash; abundant in Chennai summers</li>
+        <li>Pink guava (koyya pazham), papaya</li>
+        <li>Pomegranate juice &mdash; fresh from Besant Nagar juice shops</li>
+        <li>Palak (spinach), keerai in any form &mdash; poriyal, kootu, masiyal</li>
       </ul>
     </div>
     <div class="card m">
       <div class="card-icon">🥚</div>
       <h3>Vitamin E &amp; Folate</h3>
-      <p>Vitamin E protects sperm cell membrane; folate prevents chromosomal abnormalities.</p>
+      <p>Vitamin E protects sperm cell membrane; folate prevents chromosomal issues.</p>
       <ul>
-        <li>Almonds, hazelnuts, sunflower seeds</li>
-        <li>Spinach, asparagus, broccoli</li>
-        <li>Avocado and olive oil</li>
-        <li>Whole eggs (vitamin E in yolk)</li>
-        <li>Fortified whole-grain cereals</li>
+        <li>Almonds (badam) &mdash; 10 soaked daily; best vitamin E source</li>
+        <li><span class="tamil">Sundal</span> with peanuts (verkadalai) and curry leaves</li>
+        <li>Avocado &mdash; available at Spencer's, Nature's Basket in Chennai</li>
+        <li><span class="tamil">Nalla ennai (sesame oil)</span> for cooking &mdash; vitamin E rich</li>
+        <li>Murungai keerai (moringa leaves) poriyal &mdash; folate bomb</li>
+        <li>Whole eggs daily; don't skip the yolk</li>
       </ul>
     </div>
     <div class="card m">
       <div class="card-icon">🐟</div>
       <h3>Omega-3 &amp; Healthy Fats</h3>
-      <p>Improves sperm membrane fluidity and overall sperm health.</p>
+      <p>Improves sperm membrane fluidity. Chennai's coastal advantage &mdash; use it.</p>
       <ul>
-        <li>Fatty fish: salmon, mackerel (2&ndash;3x/week)</li>
-        <li>Walnuts and flaxseeds daily</li>
-        <li>Chia seeds in smoothies</li>
-        <li>Extra virgin olive oil for cooking</li>
-        <li>Avoid trans fats completely</li>
+        <li><span class="tamil">Mathi meen (sardines)</span> and bangda (mackerel) &mdash; 2&ndash;3x/week</li>
+        <li><span class="tamil">Surai meen (seer fish)</span> fry with curry leaves</li>
+        <li>Walnuts and flaxseeds daily in morning snack</li>
+        <li><span class="tamil">Thengai ennai (coconut oil)</span> &mdash; use cold-pressed (marachekku)</li>
+        <li><span class="tamil">Nalla ennai (gingelly oil)</span> for tempering</li>
+        <li>Avoid vanaspati (hydrogenated fat) and reused oil completely</li>
       </ul>
     </div>
     <div class="card m">
       <div class="card-icon">🥕</div>
       <h3>Vitamin C &amp; CoQ10</h3>
-      <p>Vitamin C prevents sperm clumping; CoQ10 powers sperm energy.</p>
+      <p>Vitamin C prevents sperm clumping; CoQ10 powers sperm energy production.</p>
       <ul>
-        <li>Amla (Indian gooseberry) &mdash; richest source</li>
-        <li>Bell peppers, oranges, kiwi</li>
-        <li>Broccoli, Brussels sprouts</li>
-        <li>CoQ10 supplement (200&ndash;300 mg) or organ meats</li>
-        <li>Guava, lemon in warm water</li>
+        <li><span class="tamil">Nellikai (amla)</span> &mdash; have as juice, pickle, or raw; richest vitamin C source</li>
+        <li>Guava (koyya pazham), orange, sweet lime &mdash; daily</li>
+        <li>Capsicum (kudai milagai) in stir-fry</li>
+        <li>Drumstick (murungakkai) in sambar</li>
+        <li>CoQ10 supplement 200&ndash;300 mg (or organ meats once/week)</li>
+        <li>Lemon rice (elumichai saadham) &mdash; tasty vitamin C hit</li>
       </ul>
     </div>
     <div class="card m">
       <div class="card-icon">💊</div>
-      <h3>Key Supplements</h3>
-      <p>Consult your doctor. Typical pre-conception stack for men:</p>
+      <h3>Supplements</h3>
+      <p>Consult your andrologist/urologist. Typical pre-conception stack for men:</p>
       <ul>
         <li>Zinc 15&ndash;30 mg daily</li>
         <li>Selenium 55&ndash;100 mcg</li>
         <li>CoQ10 200&ndash;300 mg</li>
         <li>Vitamin C 500 mg</li>
         <li>Omega-3 / Fish oil 1000 mg</li>
-        <li>L-Carnitine 1000 mg (sperm motility)</li>
+        <li>L-Carnitine 1000 mg (improves sperm motility)</li>
+        <li>Vitamin D3 1000&ndash;2000 IU</li>
       </ul>
     </div>
   </div>
@@ -579,8 +666,8 @@
 <section class="section" id="meal-plan">
   <div class="section-header">
     <div class="section-divider b"></div>
-    <h2 class="b">Sample Daily Meal Plan</h2>
-    <p>A practical day of eating for both partners. Adjust portions and preferences.</p>
+    <h2 class="b">South Indian Daily Meal Plan</h2>
+    <p>A practical day of eating for both partners using everyday Chennai kitchen staples.</p>
   </div>
   <div class="meal-grid">
     <div class="meal-row meal-header">
@@ -589,41 +676,42 @@
       <div class="meal-m">Him</div>
     </div>
     <div class="meal-row">
-      <div class="meal-time">Early AM</div>
-      <div class="meal-w">Warm water + lemon, 5 soaked almonds</div>
-      <div class="meal-m">Warm water + lemon, 2 Brazil nuts, 5 walnuts</div>
+      <div class="meal-time">6 AM</div>
+      <div class="meal-w">Warm water + lemon, 5 soaked badam, 2 dates (pericham)</div>
+      <div class="meal-m">Warm water + lemon, 2 Brazil nuts, 5 walnuts, 3 dates</div>
     </div>
     <div class="meal-row">
-      <div class="meal-time">Breakfast</div>
-      <div class="meal-w">Ragi porridge with milk + banana, 1 boiled egg</div>
-      <div class="meal-m">3-egg omelette with spinach + tomato, whole wheat toast</div>
+      <div class="meal-time">8 AM</div>
+      <div class="meal-w">Ragi dosa with ellu chutney + 1 boiled egg</div>
+      <div class="meal-m">3-egg omelette with onion &amp; tomato, 2 idlis with sambar</div>
     </div>
     <div class="meal-row">
-      <div class="meal-time">Mid-Morning</div>
-      <div class="meal-w">Pomegranate + handful of pumpkin seeds</div>
-      <div class="meal-m">Mixed fruit smoothie with chia seeds</div>
+      <div class="meal-time">11 AM</div>
+      <div class="meal-w">Pomegranate + pumpkin seeds + nellikai juice</div>
+      <div class="meal-m">Banana + trail mix (badam, pumpkin seeds, walnuts)</div>
     </div>
     <div class="meal-row">
-      <div class="meal-time">Lunch</div>
-      <div class="meal-w">Brown rice + dal + palak paneer + salad + curd</div>
-      <div class="meal-m">Rice + chicken curry (or rajma) + cooked tomato sabzi + salad</div>
+      <div class="meal-time">1 PM</div>
+      <div class="meal-w">Rice + paruppu + murungakkai sambar + palak poriyal + thayir</div>
+      <div class="meal-m">Rice + meen kuzhambu (sardine) + thakkali rasam + keerai poriyal + thayir</div>
     </div>
     <div class="meal-row">
-      <div class="meal-time">Snack</div>
-      <div class="meal-w">Sprouts chaat with lemon, amla juice</div>
-      <div class="meal-m">Trail mix (almonds, pumpkin seeds, dark chocolate)</div>
+      <div class="meal-time">4 PM</div>
+      <div class="meal-w">Sundal (kondakadalai) + karupatti (palm jaggery) coffee</div>
+      <div class="meal-m">Verkadalai sundal + nellikai + filter kaapi</div>
     </div>
     <div class="meal-row">
-      <div class="meal-time">Dinner</div>
-      <div class="meal-w">2 rotis + grilled fish/paneer + methi sabzi</div>
-      <div class="meal-m">2 rotis + grilled salmon/chicken + broccoli stir-fry</div>
+      <div class="meal-time">7:30 PM</div>
+      <div class="meal-w">2 chapati + meen varuval or paneer poriyal + kootu</div>
+      <div class="meal-m">2 chapati + chicken kuzhambu + drumstick poriyal</div>
     </div>
     <div class="meal-row">
-      <div class="meal-time">Before Bed</div>
-      <div class="meal-w">Warm turmeric milk with a pinch of pepper</div>
-      <div class="meal-m">Warm milk with ashwagandha (if doctor approves)</div>
+      <div class="meal-time">9:30 PM</div>
+      <div class="meal-w">Manjal paal (turmeric milk with pepper &amp; palm jaggery)</div>
+      <div class="meal-m">Warm milk with a pinch of ashwagandha (if doctor approves)</div>
     </div>
   </div>
+  <p style="text-align:center; margin-top:1.25rem; font-size:0.8rem; color:var(--muted);">Vegetarian swaps: replace fish with kollu rasam, egg with paneer, chicken with soya chunks (meal maker). Add extra keerai for iron.</p>
 </section>
 
 <!-- ==================== LIFESTYLE — WOMEN ==================== -->
@@ -631,18 +719,19 @@
   <div class="section-header">
     <div class="section-divider w"></div>
     <h2 class="w">Lifestyle &mdash; Women</h2>
-    <p>Physical, mental, and environmental changes to optimize fertility and pregnancy readiness.</p>
+    <p>Physical, mental, and environmental changes optimized for Chennai living.</p>
   </div>
   <div class="cards">
     <div class="card w">
       <div class="card-icon">🏃‍♀️</div>
       <h3>Exercise</h3>
       <ul>
-        <li>30 min moderate exercise 5x/week (walking, swimming, yoga)</li>
-        <li>Prenatal yoga for flexibility and pelvic strength</li>
-        <li>Avoid extreme HIIT or marathon training</li>
-        <li>Strength training with moderate weights is fine</li>
-        <li>Kegel exercises daily for pelvic floor</li>
+        <li>30 min moderate exercise 5x/week &mdash; morning walk on Besant Nagar beach or Nageswara Rao Park</li>
+        <li>Prenatal yoga &mdash; classes at Krishnamacharya Yoga Mandiram, Mylapore</li>
+        <li>Swimming at MRC Nagar pool or any club &mdash; great for Chennai heat</li>
+        <li>Avoid extreme HIIT; moderate strength training is fine</li>
+        <li>Kegel exercises daily for pelvic floor strength</li>
+        <li>Evening walks after 5:30 PM when Chennai cools down</li>
       </ul>
     </div>
     <div class="card w">
@@ -650,10 +739,10 @@
       <h3>Sleep &amp; Recovery</h3>
       <ul>
         <li>7&ndash;9 hours of quality sleep every night</li>
-        <li>Consistent sleep schedule (same time daily)</li>
+        <li>Keep bedroom at 24&ndash;25&deg;C (AC helps in Chennai humidity)</li>
         <li>No screens 1 hour before bed</li>
-        <li>Cool, dark room for better sleep quality</li>
-        <li>Short naps (20 min) if fatigued during the day</li>
+        <li>Consistent sleep schedule &mdash; same time daily</li>
+        <li>Short power naps (20 min) if fatigued; common in Chennai afternoons</li>
       </ul>
     </div>
     <div class="card w">
@@ -661,44 +750,46 @@
       <h3>Stress Management</h3>
       <ul>
         <li>Chronic stress disrupts ovulation &mdash; take this seriously</li>
-        <li>Daily meditation or deep breathing (10 min)</li>
-        <li>Journal thoughts and feelings</li>
-        <li>Maintain hobbies and social connections</li>
-        <li>Consider therapy if feeling overwhelmed</li>
+        <li>Chennai traffic stress is real &mdash; use commute for podcasts/audiobooks</li>
+        <li>Temple visits (Kapaleeshwarar, Parthasarathy) for mental peace if that works for you</li>
+        <li>Daily meditation or pranayama &mdash; 10 min morning</li>
+        <li>Maintain hobbies, social connections, weekend outings</li>
+        <li>Consider therapy (Mindspace, YourDOST have Chennai therapists)</li>
       </ul>
     </div>
     <div class="card w">
       <div class="card-icon">🏥</div>
       <h3>Medical Prep</h3>
       <ul>
-        <li>Pre-conception checkup with OB-GYN</li>
-        <li>Blood work: thyroid, iron, vitamin D, sugar, Hb</li>
+        <li>Pre-conception checkup &mdash; Apollo, MIOT, Cloudnine, or your OB-GYN</li>
+        <li>Blood work: CBC, thyroid (TSH, T3/T4), HbA1c, vitamin D, iron studies, rubella IgG</li>
         <li>Dental checkup (gum disease links to preterm birth)</li>
-        <li>Update vaccinations (rubella, hepatitis B)</li>
-        <li>Track menstrual cycle and ovulation</li>
-        <li>Review any medications with doctor</li>
+        <li>Update vaccinations: rubella, hepatitis B, varicella</li>
+        <li>Track menstrual cycle and ovulation (Flo app or BBT charting)</li>
+        <li>Review any medications (PCOD meds, thyroid) with your doctor</li>
       </ul>
     </div>
     <div class="card w">
       <div class="card-icon">⚖️</div>
       <h3>Healthy Weight</h3>
       <ul>
-        <li>BMI 18.5&ndash;24.9 is optimal for conception</li>
-        <li>Underweight: may cause irregular periods</li>
-        <li>Overweight: higher risk of gestational diabetes</li>
-        <li>Focus on nourishment, not crash diets</li>
-        <li>Gradual changes over 3&ndash;6 months</li>
+        <li>BMI 18.5&ndash;24.9 is optimal; for South Asian women, some doctors prefer &lt;23</li>
+        <li>Underweight: may cause irregular periods and poor egg quality</li>
+        <li>Overweight: higher risk of gestational diabetes (common in Tamil Nadu)</li>
+        <li>Focus on nourishment, not crash diets or GM diet</li>
+        <li>Gradual sustainable changes over 3&ndash;6 months</li>
       </ul>
     </div>
     <div class="card w">
       <div class="card-icon">🏠</div>
       <h3>Environment</h3>
       <ul>
-        <li>Switch to natural cleaning products</li>
-        <li>Avoid plastic containers for hot food (BPA)</li>
-        <li>Use stainless steel or glass water bottles</li>
-        <li>Limit exposure to pesticides (wash produce well)</li>
-        <li>Check home for mold or lead paint</li>
+        <li>Switch from plastic containers to steel dabba for hot food</li>
+        <li>Use stainless steel or copper water bottle (no plastic in Chennai heat)</li>
+        <li>Filter drinking water properly (RO if TDS is high in your area)</li>
+        <li>Wash produce well &mdash; Koyambedu market veggies may have pesticide residue</li>
+        <li>Avoid mosquito coil smoke; use mesh screens or liquid repellent</li>
+        <li>Chennai air quality dips in winter &mdash; keep windows closed on bad AQI days</li>
       </ul>
     </div>
   </div>
@@ -717,22 +808,24 @@
       <h3>Exercise</h3>
       <ul>
         <li>Regular exercise boosts testosterone and sperm count</li>
-        <li>Weightlifting + cardio combo is ideal</li>
-        <li>Avoid overtraining (raises cortisol, lowers testosterone)</li>
-        <li>No cycling for extended periods (heat + pressure)</li>
-        <li>Stay active but don't overtrain</li>
+        <li>Gym or home workout &mdash; weights + cardio combo is ideal</li>
+        <li>Morning beach jog (Thiruvanmiyur to Besant Nagar stretch)</li>
+        <li>Avoid overtraining &mdash; raises cortisol, lowers testosterone</li>
+        <li>No prolonged cycling in Chennai heat (heat + pressure on testes)</li>
+        <li>Stay active but balance rest days</li>
       </ul>
     </div>
     <div class="card m">
       <div class="card-icon">🌡️</div>
       <h3>Testicular Temperature</h3>
+      <p style="margin-bottom:0.5rem;">Chennai's heat is a real concern. Sperm production needs 2&ndash;3&deg;C below body temp.</p>
       <ul>
-        <li>Sperm production needs 2&ndash;3&deg;C below body temp</li>
-        <li>Avoid hot baths, saunas, and steam rooms</li>
-        <li>No laptop directly on lap</li>
-        <li>Wear loose, breathable underwear (boxers &gt; briefs)</li>
-        <li>Avoid prolonged sitting &mdash; take breaks every hour</li>
+        <li>Wear loose cotton boxers or lungis at home &mdash; not tight briefs</li>
+        <li>Avoid hot baths and saunas (steam rooms at gyms)</li>
+        <li>No laptop directly on lap &mdash; use a desk or table</li>
+        <li>Don't sit for 2+ hours continuously (IT jobs &mdash; take hourly breaks)</li>
         <li>Keep phone out of front trouser pocket</li>
+        <li>If riding two-wheeler in traffic, the engine heat + Chennai sun is bad &mdash; take breaks</li>
       </ul>
     </div>
     <div class="card m">
@@ -740,9 +833,10 @@
       <h3>Sleep &amp; Testosterone</h3>
       <ul>
         <li>7&ndash;8 hours of sleep is non-negotiable</li>
-        <li>Testosterone production peaks during deep sleep</li>
-        <li>Poor sleep = up to 15% drop in testosterone</li>
-        <li>No screens before bed (blue light disrupts melatonin)</li>
+        <li>Testosterone production peaks during deep sleep (stages 3&ndash;4)</li>
+        <li>Poor sleep = up to 15% drop in testosterone levels</li>
+        <li>No screens before bed; Chennai IT culture of late nights is a fertility killer</li>
+        <li>Keep room cool (24&deg;C) &mdash; especially important in Chennai</li>
         <li>Consistent wake-up time matters more than bedtime</li>
       </ul>
     </div>
@@ -750,11 +844,12 @@
       <div class="card-icon">🏥</div>
       <h3>Medical Prep</h3>
       <ul>
-        <li>Get a semen analysis (SA) &mdash; baseline check</li>
-        <li>Blood work: testosterone, vitamin D, thyroid</li>
-        <li>Check for varicocele (most common fixable cause)</li>
-        <li>Review medications (some harm sperm)</li>
+        <li>Get a semen analysis (SA) &mdash; baseline check; available at all major Chennai labs</li>
+        <li>Blood work: testosterone, vitamin D, thyroid, blood sugar</li>
+        <li>Check for varicocele (most common fixable cause of male infertility)</li>
+        <li>Review medications &mdash; some antidepressants, finasteride harm sperm</li>
         <li>Dental checkup for overall health</li>
+        <li>Andrology consult if SA shows issues &mdash; Apollo Fertility, ARC Fertility, MIOT</li>
       </ul>
     </div>
     <div class="card m">
@@ -762,21 +857,22 @@
       <h3>Mental Health</h3>
       <ul>
         <li>Stress directly reduces sperm count and quality</li>
-        <li>Practice stress management (exercise, meditation)</li>
+        <li>IT work pressure + Chennai commute &mdash; find your decompression routine</li>
         <li>Open communication with partner about the journey</li>
-        <li>Avoid pressure &mdash; conception is not a performance</li>
-        <li>Seek counseling if anxiety is high</li>
+        <li>Don't treat conception as a performance &mdash; pressure makes it worse</li>
+        <li>Exercise, meditation, and hobbies are proven stress reducers</li>
+        <li>Seek counseling if anxiety is high (no stigma &mdash; it matters)</li>
       </ul>
     </div>
     <div class="card m">
       <div class="card-icon">⚖️</div>
       <h3>Healthy Weight</h3>
       <ul>
-        <li>Excess belly fat converts testosterone to estrogen</li>
-        <li>Even 5&ndash;10% weight loss significantly improves sperm</li>
-        <li>BMI 20&ndash;25 is the target range</li>
-        <li>Waist circumference under 94 cm (37 inches)</li>
-        <li>Sustainable diet changes over crash dieting</li>
+        <li>Excess belly fat converts testosterone to estrogen via aromatase</li>
+        <li>Even 5&ndash;10% weight loss significantly improves sperm parameters</li>
+        <li>BMI 20&ndash;25 target; waist under 90 cm (South Asian cut-off is stricter)</li>
+        <li>Cut down on Chennai biriyani/parotta frequency (not eliminate &mdash; moderate)</li>
+        <li>Sustainable diet changes &gt; crash dieting or keto extremes</li>
       </ul>
     </div>
   </div>
@@ -787,50 +883,52 @@
   <div class="section-header">
     <div class="section-divider b"></div>
     <h2 class="b">Daily Habits &mdash; Both Partners</h2>
-    <p>Small consistent actions that compound into big results. Do these together.</p>
+    <p>Small consistent actions that compound. Do these together.</p>
   </div>
   <div class="cards">
     <div class="card b">
       <div class="card-icon">🌅</div>
       <h3>Morning Routine</h3>
       <ul>
-        <li>Wake up at a consistent time</li>
-        <li>15 min morning sunlight (vitamin D + circadian rhythm)</li>
-        <li>Warm lemon water before coffee</li>
-        <li>10 min movement: stretching, yoga, or a walk</li>
-        <li>Take daily supplements with breakfast</li>
+        <li>Wake up at a consistent time (6&ndash;6:30 AM works well in Chennai)</li>
+        <li>15 min morning sunlight &mdash; terrace, balcony, or beach walk</li>
+        <li>Warm lemon water or nellikai juice before filter kaapi</li>
+        <li>10 min movement: stretching, surya namaskar, or a walk</li>
+        <li>Take daily supplements with breakfast (not on empty stomach)</li>
       </ul>
     </div>
     <div class="card b">
       <div class="card-icon">💧</div>
       <h3>Hydration</h3>
       <ul>
-        <li>2.5&ndash;3 liters of water daily</li>
-        <li>Carry a steel/glass bottle everywhere</li>
-        <li>Coconut water for natural electrolytes</li>
-        <li>Reduce sugary drinks and packaged juices</li>
-        <li>Herbal teas count towards intake</li>
+        <li>3+ liters daily &mdash; Chennai heat demands more than average</li>
+        <li>Carry a steel bottle to work; refill every 2 hours</li>
+        <li><span class="tamil">Ilaneer (tender coconut)</span> &mdash; natural electrolytes; abundant in Chennai</li>
+        <li><span class="tamil">Neer moru (spiced buttermilk)</span> &mdash; probiotic + hydration in one</li>
+        <li>Kanji water (rice water) &mdash; traditional South Indian hydrator</li>
+        <li>Cut sugary drinks: packaged juice, Frooti, cool drinks</li>
       </ul>
     </div>
     <div class="card b">
       <div class="card-icon">🍽️</div>
       <h3>Eating Habits</h3>
       <ul>
-        <li>Eat home-cooked meals as much as possible</li>
-        <li>No skipping meals &mdash; especially breakfast</li>
-        <li>Eat mindfully, not in front of screens</li>
-        <li>Include all food groups in every meal</li>
-        <li>Cook with cold-pressed oils (coconut, olive, sesame)</li>
+        <li>Eat home-cooked meals &mdash; reduce Swiggy/Zomato orders</li>
+        <li>No skipping meals, especially breakfast (tiffin culture helps)</li>
+        <li>Eat mindfully, not while scrolling phone or watching TV</li>
+        <li>Cook with cold-pressed oils: <span class="tamil">marachekku nalla ennai</span> (sesame) or coconut oil</li>
+        <li>Use <span class="tamil">karupatti (palm jaggery)</span> instead of white sugar</li>
+        <li>Fermented foods daily: idli, dosa, appam, thayir &mdash; great for gut health</li>
       </ul>
     </div>
     <div class="card b">
       <div class="card-icon">🌙</div>
       <h3>Night Routine</h3>
       <ul>
-        <li>Dinner by 8 PM (2h before sleep)</li>
-        <li>Screens off by 10 PM</li>
+        <li>Dinner by 8 PM (2 hours before sleep)</li>
+        <li>Screens off by 10 PM &mdash; resist the late-night Instagram scroll</li>
         <li>Light reading or conversation together</li>
-        <li>Gratitude journaling (even 1 line)</li>
+        <li>Manjal paal or warm milk before bed</li>
         <li>In bed by 10:30 PM, lights off by 11 PM</li>
       </ul>
     </div>
@@ -838,11 +936,11 @@
       <div class="card-icon">❤️</div>
       <h3>Relationship</h3>
       <ul>
-        <li>Communicate openly about expectations and fears</li>
-        <li>Keep intimacy enjoyable &mdash; don't make it only about conception</li>
-        <li>Go on regular dates, maintain connection</li>
+        <li>Communicate openly about expectations, timeline, and fears</li>
+        <li>Keep intimacy enjoyable &mdash; don't reduce it to only conception</li>
+        <li>Go on dates: Marina walk, ECR drive, Muttukadu boat ride, Mahabalipuram</li>
         <li>Attend doctor appointments together</li>
-        <li>Celebrate small wins and support each other</li>
+        <li>Celebrate small wins and support each other through the process</li>
       </ul>
     </div>
     <div class="card b">
@@ -850,10 +948,10 @@
       <h3>Digital Wellness</h3>
       <ul>
         <li>Limit social media to 30 min/day</li>
-        <li>Avoid doom-scrolling fertility forums</li>
-        <li>Use a cycle-tracking app (Flo, Clue, or Kindara)</li>
+        <li>Avoid doom-scrolling fertility forums and Quora horror stories</li>
+        <li>Use a cycle-tracking app: Flo, Clue, or Kindara</li>
         <li>Set phone to grayscale after 9 PM</li>
-        <li>No phone in bedroom while sleeping</li>
+        <li>No phone in bedroom while sleeping (charge it in another room)</li>
       </ul>
     </div>
   </div>
@@ -864,20 +962,21 @@
   <div class="section-header">
     <div class="section-divider b"></div>
     <h2 class="b" style="color: #f87171;">What to Avoid</h2>
-    <p>Eliminate or significantly reduce these for at least 3 months before trying.</p>
+    <p>Eliminate or significantly reduce for at least 3 months before trying.</p>
   </div>
   <div class="cards">
     <div class="card b" style="border-left-color: #f87171;">
       <div class="card-icon">🚫</div>
       <h3 style="color: #f87171;">Both Partners</h3>
       <ul>
-        <li>Alcohol &mdash; reduces fertility in both men and women</li>
+        <li>Alcohol &mdash; even "social drinking" reduces fertility in both</li>
         <li>Smoking and vaping &mdash; damages eggs and sperm DNA</li>
-        <li>Recreational drugs &mdash; cannabis lowers sperm count</li>
-        <li>Excessive caffeine &mdash; limit to 200 mg/day (1&ndash;2 cups coffee)</li>
-        <li>Processed food, maida, refined sugar</li>
-        <li>Trans fats (fried street food, bakery items)</li>
-        <li>Pesticide-heavy produce (wash thoroughly or go organic)</li>
+        <li>Paan, gutka, and tobacco chewing &mdash; common in TN, very harmful</li>
+        <li>Excessive caffeine &mdash; limit to 200 mg/day (2 filter kaapis max)</li>
+        <li>Processed food, maida items (parotta, bakery buns, white bread)</li>
+        <li>Reused cooking oil &mdash; common in street food stalls</li>
+        <li>Packaged snacks, chips, Maggi as meal replacement</li>
+        <li>Pesticide-heavy produce &mdash; soak veggies in salt water 15 min</li>
       </ul>
     </div>
     <div class="card w">
@@ -885,23 +984,25 @@
       <h3>Women &mdash; Specifically</h3>
       <ul>
         <li>Raw or undercooked meat/eggs (toxoplasmosis risk)</li>
-        <li>High-mercury fish (shark, swordfish, king mackerel)</li>
-        <li>Unpasteurized dairy or soft cheeses</li>
-        <li>Excessive vitamin A (retinol) supplements</li>
-        <li>Papaya and pineapple in large quantities (traditional caution)</li>
-        <li>Crash diets or extreme fasting</li>
+        <li>High-mercury fish: shark (sura), swordfish, king mackerel (vanjiram in excess)</li>
+        <li>Unpasteurized dairy or roadside paneer</li>
+        <li>Excess vitamin A (retinol) supplements</li>
+        <li>Raw papaya in large quantities (traditional caution; small amounts are fine)</li>
+        <li>Crash diets, GM diet, or extreme fasting</li>
+        <li>Self-medicating with Siddha or ayurvedic fertility tonics without doctor approval</li>
       </ul>
     </div>
     <div class="card m">
       <div class="card-icon">🚫</div>
       <h3>Men &mdash; Specifically</h3>
       <ul>
-        <li>Anabolic steroids (shuts down sperm production)</li>
-        <li>Testosterone supplements (paradoxically reduces sperm)</li>
-        <li>Excessive soy (phytoestrogens in large amounts)</li>
-        <li>BPA exposure (plastic bottles, canned food linings)</li>
-        <li>Tight underwear and prolonged heat exposure</li>
-        <li>Heavy alcohol (&gt;14 drinks/week halves sperm count)</li>
+        <li>Anabolic steroids and gym "supplements" (shuts down sperm production)</li>
+        <li>Testosterone supplements (paradoxically reduces sperm count to near zero)</li>
+        <li>Heavy alcohol &mdash; &gt;14 drinks/week halves sperm count</li>
+        <li>Excessive soy products (phytoestrogens in large amounts)</li>
+        <li>BPA exposure: plastic water bottles left in Chennai sun, plastic lunch boxes for hot food</li>
+        <li>Tight underwear + sitting 8h in AC office = bad combo for testicular temp</li>
+        <li>Finasteride (hair loss drug) &mdash; discuss with doctor before continuing</li>
       </ul>
     </div>
   </div>
@@ -920,43 +1021,258 @@
         <div class="tl-dot b"></div>
         <div class="tl-period">6 Months Before</div>
         <div class="tl-title">Foundation Phase</div>
-        <div class="tl-desc">Both: pre-conception checkups, blood work, dental visit. Start cleaning up diet. Quit smoking and reduce alcohol. Begin regular exercise. Women: start folic acid supplement.</div>
+        <div class="tl-desc">Both: pre-conception checkups (Apollo, MIOT, Cloudnine, or your regular doctor). Full blood work. Dental visit. Start cleaning up diet &mdash; more home food, less Swiggy. Quit smoking/paan. Reduce alcohol. Begin regular exercise. Women: start folic acid 400 mcg.</div>
       </div>
       <div class="tl-item">
         <div class="tl-dot b"></div>
         <div class="tl-period">3 Months Before</div>
         <div class="tl-title">Optimization Phase</div>
-        <div class="tl-desc">Full supplement stack begins. Dial in sleep schedule. Men: semen analysis. Women: track ovulation cycles. Both: eliminate alcohol completely. Switch to natural home products. Establish daily habits.</div>
+        <div class="tl-desc">Full supplement stack begins for both. Lock in sleep schedule. Men: get semen analysis done. Women: track ovulation for 2&ndash;3 cycles. Both: eliminate alcohol completely. Switch to cold-pressed oils and steel containers. Daily habits established. Reduce outside food to 1&ndash;2 times/week max.</div>
       </div>
       <div class="tl-item">
         <div class="tl-dot b"></div>
         <div class="tl-period">1 Month Before</div>
         <div class="tl-title">Ready Phase</div>
-        <div class="tl-desc">Review all medications with doctor. Confirm vaccinations are up to date. Stress levels managed. Sleep and diet habits locked in. Relationship strong and communicative. Begin tracking fertile window.</div>
+        <div class="tl-desc">Review all medications with doctor. Confirm vaccinations (rubella, hep B). Stress management solid. Sleep and diet locked in. Relationship strong. Begin tracking fertile window seriously. Women: confirm Hb &gt; 12, vitamin D &gt; 30. Men: confirm SA results are normal.</div>
       </div>
       <div class="tl-item">
         <div class="tl-dot b"></div>
         <div class="tl-period">Trying Period</div>
         <div class="tl-title">Keep It Natural</div>
-        <div class="tl-desc">Maintain all healthy habits. Have intercourse every 2&ndash;3 days during fertile window. Don't stress about timing perfection. Keep the joy in the process. If no success after 12 months (or 6 months if 35+), consult a fertility specialist.</div>
+        <div class="tl-desc">Maintain all healthy habits. Intercourse every 2&ndash;3 days during fertile window (days 10&ndash;16 of cycle). Don't obsess over timing perfection. Keep joy in the process. If no success after 12 months (or 6 months if woman is 35+), consult a fertility specialist &mdash; Chennai has excellent ones.</div>
       </div>
       <div class="tl-item">
         <div class="tl-dot b"></div>
         <div class="tl-period">After Conception</div>
         <div class="tl-title">First Trimester</div>
-        <div class="tl-desc">Women: continue prenatal vitamins, increase rest, stay hydrated. Men: take on more household duties, attend all appointments, be patient with mood and energy changes. Both: celebrate &mdash; your preparation paid off.</div>
+        <div class="tl-desc">Women: continue prenatal vitamins, increase rest, stay hydrated (ilaneer is your friend). Register with OB-GYN for regular checkups. Men: take on more household duties, attend all appointments, be patient with mood and energy changes. Both: your 3+ months of preparation made this possible &mdash; keep going.</div>
       </div>
     </div>
   </div>
 </section>
 
+<!-- ==================== CHENNAI RESOURCES ==================== -->
+<section class="section" id="chennai">
+  <div class="section-header">
+    <div class="section-divider b" style="background: linear-gradient(135deg, #b45309, #fbbf24);"></div>
+    <h2 style="color: var(--accent-ref);">Chennai Resources</h2>
+    <p>Hospitals, fertility centers, and local resources for pre-conception and pregnancy care.</p>
+  </div>
+  <div class="hospital-grid">
+    <div class="hospital-card">
+      <div class="hospital-type">Fertility &amp; IVF</div>
+      <h4>Apollo Fertility, Nungambakkam</h4>
+      <p>Part of Apollo Hospitals. Fertility assessments, SA testing, IUI/IVF if needed. Pre-conception counseling available.</p>
+    </div>
+    <div class="hospital-card">
+      <div class="hospital-type">Fertility &amp; IVF</div>
+      <h4>ARC Fertility, T. Nagar</h4>
+      <p>Dedicated fertility center. Semen analysis, ovulation tracking, hormonal profiling, and advanced treatments.</p>
+    </div>
+    <div class="hospital-card">
+      <div class="hospital-type">OB-GYN &amp; Maternity</div>
+      <h4>Cloudnine Hospital, OMR &amp; Nungambakkam</h4>
+      <p>Boutique maternity hospital. Pre-conception packages, prenatal yoga classes, and lactation support.</p>
+    </div>
+    <div class="hospital-card">
+      <div class="hospital-type">Multi-Specialty</div>
+      <h4>MIOT International, Manapakkam</h4>
+      <p>Full pre-conception workup including genetic counseling. Andrology and gynecology departments.</p>
+    </div>
+    <div class="hospital-card">
+      <div class="hospital-type">Multi-Specialty</div>
+      <h4>Apollo Hospitals, Greams Road</h4>
+      <p>Comprehensive health checks, OB-GYN, endocrinology for thyroid/PCOD management. 24/7 lab services.</p>
+    </div>
+    <div class="hospital-card">
+      <div class="hospital-type">Government</div>
+      <h4>Institute of Obstetrics &amp; Gynaecology (IOG), Egmore</h4>
+      <p>Government hospital with excellent OB-GYN department. Free/subsidized pre-conception and pregnancy care.</p>
+    </div>
+    <div class="hospital-card">
+      <div class="hospital-type">Yoga &amp; Wellness</div>
+      <h4>Krishnamacharya Yoga Mandiram, Mylapore</h4>
+      <p>Therapeutic yoga for fertility and pregnancy. Individual sessions and group classes. Trusted institution.</p>
+    </div>
+    <div class="hospital-card">
+      <div class="hospital-type">Lab / Diagnostics</div>
+      <h4>Metropolis / Lal PathLabs / SRL</h4>
+      <p>For blood work (thyroid, vitamin D, Hb, iron studies, rubella) and semen analysis. Home collection available across Chennai.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== ARTICLES & REFERENCES ==================== -->
+<section class="section" id="articles">
+  <div class="section-header">
+    <div class="section-divider b" style="background: linear-gradient(135deg, #b45309, #fbbf24);"></div>
+    <h2 style="color: var(--accent-ref);">Articles &amp; References</h2>
+    <p>Evidence-based resources from WHO, NIH, ACOG, FOGSI, and Indian medical institutions. All links verified.</p>
+  </div>
+  <div class="ref-grid">
+
+    <!-- Women's Nutrition -->
+    <div class="ref-card">
+      <div class="ref-source">WHO</div>
+      <h4><a href="https://www.who.int/tools/elena/interventions/folate-periconceptional" target="_blank" rel="noopener">Folic Acid Supplementation to Prevent Neural Tube Defects</a></h4>
+      <p>WHO's official recommendation: 400 mcg folic acid daily starting before conception, with evidence grading.</p>
+      <span class="ref-tag women">Women</span>
+    </div>
+
+    <div class="ref-card">
+      <div class="ref-source">WHO</div>
+      <h4><a href="https://www.who.int/tools/elena/interventions/daily-iron-pregnancy" target="_blank" rel="noopener">Daily Iron and Folic Acid During Pregnancy</a></h4>
+      <p>WHO guidance on combined iron (30&ndash;60 mg) and folic acid supplementation during pregnancy.</p>
+      <span class="ref-tag women">Women</span>
+    </div>
+
+    <div class="ref-card">
+      <div class="ref-source">Mayo Clinic</div>
+      <h4><a href="https://www.mayoclinic.org/healthy-lifestyle/pregnancy-week-by-week/in-depth/pregnancy-nutrition/art-20045082" target="_blank" rel="noopener">Pregnancy Diet: Essential Nutrients</a></h4>
+      <p>Practical guide covering folate (400&ndash;800 mcg/day), calcium (1,000 mg/day), iron (27 mg/day), and omega-3.</p>
+      <span class="ref-tag women">Women</span>
+    </div>
+
+    <div class="ref-card">
+      <div class="ref-source">ACOG</div>
+      <h4><a href="https://www.acog.org/womens-health/faqs/good-health-before-pregnancy-prepregnancy-care" target="_blank" rel="noopener">Good Health Before Pregnancy</a></h4>
+      <p>American College of OB-GYN patient FAQ on preconception health: nutrition, supplements, medical checkups.</p>
+      <span class="ref-tag women">Women</span>
+    </div>
+
+    <div class="ref-card">
+      <div class="ref-source">NIH / PMC</div>
+      <h4><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8396616/" target="_blank" rel="noopener">Preconception Nutrition: A Review</a></h4>
+      <p>Peer-reviewed article on how preconception nutrition impacts fertility and pregnancy outcomes.</p>
+      <span class="ref-tag both">Both</span>
+    </div>
+
+    <div class="ref-card">
+      <div class="ref-source">Cleveland Clinic</div>
+      <h4><a href="https://my.clevelandclinic.org/health/drugs/9754-pregnancy-prenatal-vitamins" target="_blank" rel="noopener">Prenatal Vitamins: What You Need</a></h4>
+      <p>What to look for in prenatal vitamins, when to start (3 months before), and key nutrient breakdowns.</p>
+      <span class="ref-tag women">Women</span>
+    </div>
+
+    <!-- Men's Fertility -->
+    <div class="ref-card">
+      <div class="ref-source">NIH / PMC</div>
+      <h4><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6010824/" target="_blank" rel="noopener">Zinc is an Essential Element for Male Fertility</a></h4>
+      <p>Detailed review of zinc's role in sperm motility, concentration, membrane integrity, and testosterone.</p>
+      <span class="ref-tag men">Men</span>
+    </div>
+
+    <div class="ref-card">
+      <div class="ref-source">Cleveland Clinic</div>
+      <h4><a href="https://health.clevelandclinic.org/how-to-increase-sperm-count" target="_blank" rel="noopener">How to Increase Sperm Count</a></h4>
+      <p>Practical advice on diet, supplements, and habits that affect sperm quality from a major medical center.</p>
+      <span class="ref-tag men">Men</span>
+    </div>
+
+    <div class="ref-card">
+      <div class="ref-source">Healthline</div>
+      <h4><a href="https://www.healthline.com/health/boost-male-fertility-sperm-count" target="_blank" rel="noopener">10 Ways to Boost Male Fertility</a></h4>
+      <p>Evidence-backed guide covering zinc, antioxidants, exercise, lifestyle factors, and supplements for men.</p>
+      <span class="ref-tag men">Men</span>
+    </div>
+
+    <div class="ref-card">
+      <div class="ref-source">Apollo Fertility</div>
+      <h4><a href="https://www.apollofertility.com/blog/fertility-issues/preconception-care-for-men/" target="_blank" rel="noopener">Preconception Care Tips for Men</a></h4>
+      <p>India-specific guide from Apollo on male preconception health, diet, and lifestyle modifications.</p>
+      <span class="ref-tag men">Men</span>
+      <span class="ref-tag india">India</span>
+    </div>
+
+    <!-- Lifestyle -->
+    <div class="ref-card">
+      <div class="ref-source">Mayo Clinic</div>
+      <h4><a href="https://www.mayoclinic.org/healthy-lifestyle/getting-pregnant/in-depth/female-fertility/art-20045887" target="_blank" rel="noopener">Female Fertility: Why Lifestyle Choices Count</a></h4>
+      <p>Weight, exercise (150 min/week), stress, alcohol, caffeine effects on fertility.</p>
+      <span class="ref-tag women">Women</span>
+    </div>
+
+    <div class="ref-card">
+      <div class="ref-source">Cleveland Clinic</div>
+      <h4><a href="https://health.clevelandclinic.org/how-to-prepare-your-body-for-pregnancy" target="_blank" rel="noopener">How to Prepare Your Body for Pregnancy</a></h4>
+      <p>Step-by-step guide: medical checkups, nutrition, exercise, sleep, and mental health preparation.</p>
+      <span class="ref-tag both">Both</span>
+    </div>
+
+    <div class="ref-card">
+      <div class="ref-source">NIH / NICHD</div>
+      <h4><a href="https://www.nichd.nih.gov/health/topics/factsheets/preconceptioncare" target="_blank" rel="noopener">Preconception Care Fact Sheet</a></h4>
+      <p>Official NIH fact sheet on what both partners should do before trying to conceive.</p>
+      <span class="ref-tag both">Both</span>
+    </div>
+
+    <!-- India-Specific -->
+    <div class="ref-card">
+      <div class="ref-source">Indian Academy of Pediatrics</div>
+      <h4><a href="https://www.indianpediatrics.net/apr2024/305.pdf" target="_blank" rel="noopener">IAP Consensus: Preconception Care Guidelines (2024)</a></h4>
+      <p>Indian medical guidelines: nutrition, supplementation, chronic disease management specific to Indian population. PDF.</p>
+      <span class="ref-tag india">India</span>
+      <span class="ref-tag both">Both</span>
+    </div>
+
+    <div class="ref-card">
+      <div class="ref-source">FOGSI &amp; UNFPA</div>
+      <h4><a href="https://india.unfpa.org/sites/default/files/pub-pdf/2025-11/UNFPA-FOGSI%20Brief%20on%20Pre-conception%20Care-1%20(1).pdf" target="_blank" rel="noopener">Preconception Care Brief (2025)</a></h4>
+      <p>Joint FOGSI &amp; UN document on preconception care in India: iron-folic acid, BMI, screening, male involvement. PDF.</p>
+      <span class="ref-tag india">India</span>
+      <span class="ref-tag both">Both</span>
+    </div>
+
+    <div class="ref-card">
+      <div class="ref-source">Apollo Hospitals</div>
+      <h4><a href="https://www.apollohospitals.com/health-library/a-guide-to-preconception-care" target="_blank" rel="noopener">A Guide to Preconception Care</a></h4>
+      <p>Start 3&ndash;6 months before. Medical screening, nutrition, partner health &mdash; from Apollo's health library.</p>
+      <span class="ref-tag india">India</span>
+      <span class="ref-tag chennai">Chennai</span>
+    </div>
+
+    <div class="ref-card">
+      <div class="ref-source">Apollo 247</div>
+      <h4><a href="https://www.apollo247.com/health-topics/pregnancy/pre-pregnancy-guide" target="_blank" rel="noopener">Your Pre-Pregnancy Guide: A 3-Month Plan</a></h4>
+      <p>Structured 3-month preconception plan: folic acid, lifestyle changes, medical tests, partner prep.</p>
+      <span class="ref-tag india">India</span>
+      <span class="ref-tag chennai">Chennai</span>
+    </div>
+
+    <div class="ref-card">
+      <div class="ref-source">Apollo Fertility</div>
+      <h4><a href="https://www.apollofertility.com/blog/getting-pregnant/preconception-care-for-women" target="_blank" rel="noopener">Preconception Care Tips for Women</a></h4>
+      <p>Supplements, lifestyle, when to seek specialist help. Apollo Fertility has a Chennai center at Nungambakkam.</p>
+      <span class="ref-tag women">Women</span>
+      <span class="ref-tag chennai">Chennai</span>
+    </div>
+
+    <div class="ref-card">
+      <div class="ref-source">NIH / PMC</div>
+      <h4><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12105504/" target="_blank" rel="noopener">Optimizing Pre-Conception Care in South Asia</a></h4>
+      <p>Research addressing preconception challenges specific to South Asia: iron, calcium, folate deficiency patterns.</p>
+      <span class="ref-tag india">India</span>
+      <span class="ref-tag both">Both</span>
+    </div>
+
+    <div class="ref-card">
+      <div class="ref-source">Ahara Mastu</div>
+      <h4><a href="https://aharamastu.com/blogs/news/south-indian-food-for-pregnancy" target="_blank" rel="noopener">South Indian Food for Pregnancy</a></h4>
+      <p>Guide specifically covering idli, dosa, sambar, rasam, ragi, coconut, sesame &mdash; fermented foods rich in B vitamins.</p>
+      <span class="ref-tag india">India</span>
+      <span class="ref-tag women">Women</span>
+    </div>
+
+  </div>
+</section>
+
 <!-- Disclaimer -->
 <div class="disclaimer">
-  <p><strong>Disclaimer:</strong> This guide is for general informational purposes only. It is not medical advice. Consult your OB-GYN, urologist, or fertility specialist before making any health decisions. Every person's body and situation is different.</p>
+  <p><strong>Disclaimer:</strong> This guide is for general informational purposes only. It is not medical advice. Consult your OB-GYN, urologist, or fertility specialist before making any health decisions. Every person's body and situation is different. The Chennai hospital mentions are informational &mdash; not endorsements.</p>
 </div>
 
 <footer>
-  Healthy Pregnancy Guide &middot; Ultiplan &middot; Last updated December 2026
+  Healthy Pregnancy Guide &middot; South Indian Edition &middot; Ultiplan &middot; Last updated December 2026
 </footer>
 
 </body>
